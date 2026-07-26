@@ -1,0 +1,17 @@
+{
+  "name": "qa-english-platform",
+  "version": "0.1.0",
+  "private": true,
+  "description": "阀门 QA 职场英语 AI 学习平台（个人自用，DeepSeek 驱动）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "openai": "^4.56.0"
+  }
+}

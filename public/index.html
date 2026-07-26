@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>阀门QA英语陪练</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: { extend: {
+    colors: { brand: {50:'#eef5ff',100:'#d9e9ff',500:'#0b6bcb',600:'#0a5db0',700:'#0a4f97',900:'#0a2c52'} }
+  }}
+}
+</script>
+<style>
+  html,body{height:100%}
+  body{font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  .fade-in{animation:fade .2s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .card-flip{perspective:1000px}
+  .card-inner{transition:transform .45s;transform-style:preserve-3d;position:relative}
+  .card-flip.flipped .card-inner{transform:rotateY(180deg)}
+  .card-face{backface-visibility:hidden;-webkit-backface-visibility:hidden;position:absolute;inset:0}
+  .card-back{transform:rotateY(180deg)}
+  .nav-item.active{color:#0b6bcb}
+  .nav-item.active .nav-dot{opacity:1}
+  /* 让聊天区在移动端不跳动 */
+  .chat-scroll{overscroll-behavior:contain}
+  textarea{resize:none}
+</style>
+</head>
+<body class="bg-slate-100 text-slate-800">
+
+<div id="app" class="h-full flex flex-col md:flex-row">
+
+  <!-- ===== 侧边导航（PC/平板） ===== -->
+  <aside class="hidden md:flex md:flex-col md:w-56 lg:w-60 bg-white border-r border-slate-200 shrink-0">
+    <div class="px-5 py-5 border-b border-slate-100">
+      <div class="text-lg font-bold text-brand-700">阀门QA英语陪练</div>
+      <div class="text-xs text-slate-400 mt-0.5">DeepSeek 驱动 · 个人学习版</div>
+      <div id="ai-badge" class="mt-2 inline-block text-[11px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">检测中…</div>
+    </div>
+    <nav class="flex-1 py-3">
+      <a href="#/chat"  data-nav="chat"  class="nav-item flex items-center gap-3 px-5 py-3 text-sm text-slate-600 hover:bg-brand-50">
+        <span>💬</span> 情景对话陪练 <span class="nav-dot ml-auto w-1.5 h-1.5 rounded-full bg-brand-500 opacity-0"></span></a>
+      <a href="#/write" data-nav="write" class="nav-item flex items-center gap-3 px-5 py-3 text-sm text-slate-600 hover:bg-brand-50">
+        <span>✍️</span> 写作批改 <span class="nav-dot ml-auto w-1.5 h-1.5 rounded-full bg-brand-500 opacity-0"></span></a>
+      <a href="#/vocab" data-nav="vocab" class="nav-item flex items-center gap-3 px-5 py-3 text-sm text-slate-600 hover:bg-brand-50">
+        <span>🃏</span> 智能词汇卡 <span class="nav-dot ml-auto w-1.5 h-1.5 rounded-full bg-brand-500 opacity-0"></span></a>
+      <a href="#/listen" data-nav="listen" class="nav-item flex items-center gap-3 px-5 py-3 text-sm text-slate-600 hover:bg-brand-50">
+        <span>🎧</span> 听力口语 <span class="nav-dot ml-auto w-1.5 h-1.5 rounded-full bg-brand-500 opacity-0"></span></a>
+    </nav>
+    <div id="side-stats" class="px-5 py-4 border-t border-slate-100 text-xs text-slate-400"></div>
+  </aside>
+
+  <!-- ===== 移动端顶栏 ===== -->
+  <header class="md:hidden bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between">
+    <div class="font-bold text-brand-700">阀门QA英语陪练</div>
+    <div id="ai-badge-m" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">…</div>
+  </header>
+
+  <!-- ===== 主内容区 ===== -->
+  <main id="view" class="flex-1 min-h-0 overflow-hidden"></main>
+
+  <!-- ===== 底部 Tab（手机） ===== -->
+  <nav class="md:hidden bg-white border-t border-slate-200 grid grid-cols-4 safe-bottom">
+    <a href="#/chat"  data-nav="chat"  class="nav-item flex flex-col items-center py-2 text-slate-500 text-[11px]"><span class="text-lg">💬</span>对话</a>
+    <a href="#/write" data-nav="write" class="nav-item flex flex-col items-center py-2 text-slate-500 text-[11px]"><span class="text-lg">✍️</span>写作</a>
+    <a href="#/vocab" data-nav="vocab" class="nav-item flex flex-col items-center py-2 text-slate-500 text-[11px]"><span class="text-lg">🃏</span>词汇</a>
+    <a href="#/listen" data-nav="listen" class="nav-item flex flex-col items-center py-2 text-slate-500 text-[11px]"><span class="text-lg">🎧</span>听说</a>
+  </nav>
+</div>
+
+<script src="/terms.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
